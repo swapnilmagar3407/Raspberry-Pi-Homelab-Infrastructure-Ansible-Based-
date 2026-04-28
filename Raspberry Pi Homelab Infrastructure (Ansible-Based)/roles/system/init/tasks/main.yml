@@ -1,0 +1,31 @@
+- name: Setup basic dnf packages and config
+  become: true
+  ansible.builtin.dnf:
+    update_cache: true
+    name:
+      - e2fsprogs
+      - epel-release
+      - git
+      - zsh
+    enablerepo:
+      - epel
+    state: latest
+
+- name: Add group {{ group }}
+  become: true
+  ansible.builtin.group:
+    name: "{{ group }}"
+    gid: "{{ gid }}"
+    state: present
+
+- name: Add user {{ user }}
+  become: true
+  ansible.builtin.user:
+    name: "{{ user }}"
+    uid: "{{ uid }}"
+    shell: "{{ shell }}"
+    password: "{{ password | password_hash('sha512') }}"
+    group: "{{ group }}"
+    groups:
+      - "{{ sudo_group }}"
+    append: true

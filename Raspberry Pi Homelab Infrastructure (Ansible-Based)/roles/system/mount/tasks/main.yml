@@ -1,0 +1,7 @@
+- name: Mount data dir by UUID
+  become: true
+  ansible.posix.mount:
+    path: "{{ data_dir.path }}"
+    src: UUID="{{ data_dir.uuid }}"
+    fstype: ext4
+    state: mounted
